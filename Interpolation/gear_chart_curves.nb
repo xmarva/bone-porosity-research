@@ -5,25 +5,22 @@
 
 (* CreatedBy='Mathematica 11.0' *)
 
-(*CacheID: 234*)
-(* Internal cache information:
-NotebookFileLineBreakTest
-NotebookFileLineBreakTest
-NotebookDataPosition[       158,          7]
-NotebookDataLength[    214925,       4958]
-NotebookOptionsPosition[    213830,       4922]
-NotebookOutlinePosition[    214173,       4937]
-CellTagsIndexPosition[    214130,       4934]
-WindowFrame->Normal*)
-
 (* Beginning of Notebook Content *)
 Notebook[{
+
+Cell["Curves from gear design charts", "Title"],
+
+Cell["A separate exercise, not related to bone", "Subtitle"],
+
+Cell["Points were read by hand from scanned charts and fitted with quadratic polynomials. The coordinates are pixels of the scans, not physical units. The scans are in this folder under the names fig_3a.png to fig_7.png. Import uses their old names and a local path, and it is not needed for the fit. In the sections for figures 4c and 4d it names the scan of figure 4b.", "Text"],
+
+Cell["Figure 3a: family of curves", "Section"],
 
 Cell[CellGroupData[{
 Cell[BoxData[
  RowBox[{
   RowBox[{"(*", 
-   RowBox[{"\:0420\:0438\:0441", ".3", "\:0430"}], "*)"}], "\n", 
+   RowBox[{"Fig", ".3", "a"}], "*)"}], "\n", 
   RowBox[{
    RowBox[{
     RowBox[{
@@ -606,14 +603,15 @@ ugQTX7gk4jv19vYZKvAfrLQu9Q==
   Ticks->{Automatic, Automatic}]], "Output",
  CellChangeTimes->{{3.7162341961585383`*^9, 3.716234204895816*^9}},
  Background->RGBColor[0.88, 1, 0.88]]
-}, Open  ]],
+}, Open]],
+
+Cell["Figure 3b: family of curves", "Section"],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{"(*", 
-   RowBox[{"\:0420\:0438\:0441", ".3", "\:0431"}], "*)"}], 
+   RowBox[{"Fig", ".3", "b"}], "*)"}], 
   "\[IndentingNewLine]", 
   RowBox[{
    RowBox[{
@@ -1153,14 +1151,15 @@ D/cU3VhJonubS7UCcrDNCg6kckgold52GlZy+DRxdqiakWg4uYz+3F6O6Vkf
   Ticks->{Automatic, Automatic}]], "Output",
  CellChangeTimes->{3.7162341913415174`*^9},
  Background->RGBColor[0.88, 1, 0.88]]
-}, Open  ]],
+}, Open]],
+
+Cell["Figure 4a: family of curves", "Section"],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{"(*", 
-   RowBox[{"\:0420\:0438\:0441", ".4", "\:0430"}], "*)"}], 
+   RowBox[{"Fig", ".4", "a"}], "*)"}], 
   "\[IndentingNewLine]", 
   RowBox[{
    RowBox[{
@@ -1925,12 +1924,14 @@ ZgcDJXpe8D/MceZ9/Cuz3liJ/wBTcimC
   Ticks->{Automatic, Automatic}]], "Output",
  CellChangeTimes->{3.716234167566516*^9},
  Background->RGBColor[0.88, 1, 0.88]]
-}, Open  ]],
+}, Open]],
+
+Cell["Figure 4b: family of curves", "Section"],
 
 Cell[BoxData[
  RowBox[{
   RowBox[{"(*", 
-   RowBox[{"\:0420\:0438\:0441", ".4", "\:0431"}], "*)"}], 
+   RowBox[{"Fig", ".4", "b"}], "*)"}], 
   "\[IndentingNewLine]", 
   RowBox[{
    RowBox[{
@@ -2689,15 +2690,17 @@ Up9Hxw4SwV3XGw4GURC5tW3K3kmCliH74lYohd2n87TtmSTKMz7c0o6kMPSM
      Scaled[0.02]}, {
      Scaled[0.02], 
      Scaled[0.05]}},
-  Ticks->{Automatic, Automatic}]], "Code",
+  Ticks->{Automatic, Automatic}]], "Output",
  CellChangeTimes->{3.7162336754907727`*^9, 3.7162338070461626`*^9, 
   3.716234286360529*^9},
  Background->RGBColor[0.88, 1, 0.88]],
 
+Cell["Figure 4c: family of curves", "Section"],
+
 Cell[BoxData[
  RowBox[{
   RowBox[{"(*", 
-   RowBox[{"\:0420\:0438\:0441", ".4", "\:0441"}], "*)"}], "\n", 
+   RowBox[{"Fig", ".4", "c"}], "*)"}], "\n", 
   RowBox[{
    RowBox[{
     RowBox[{
@@ -3492,14 +3495,16 @@ eNXNGf/O/vHzfsBPRJfgP5aIMvw=
      Scaled[0.02]}, {
      Scaled[0.02], 
      Scaled[0.05]}},
-  Ticks->{Automatic, Automatic}]], "Code",
+  Ticks->{Automatic, Automatic}]], "Output",
  CellChangeTimes->{3.7162347450430093`*^9},
  Background->RGBColor[0.88, 1, 0.88]],
+
+Cell["Figure 4d: family of curves", "Section"],
 
 Cell[BoxData[
  RowBox[{
   RowBox[{"(*", 
-   RowBox[{"\:0420\:0438\:0441", ".4", "\:0434"}], "*)"}], "\n", 
+   RowBox[{"Fig", ".4", "d"}], "*)"}], "\n", 
   RowBox[{
    RowBox[{
     RowBox[{
@@ -4290,14 +4295,16 @@ R5zhr2wSj5dlHD1uJ8d/H6wxsA==
      Scaled[0.02]}, {
      Scaled[0.02], 
      Scaled[0.05]}},
-  Ticks->{Automatic, Automatic}]], "Code",
+  Ticks->{Automatic, Automatic}]], "Output",
  CellChangeTimes->{3.7162350596190925`*^9},
  Background->RGBColor[0.88, 1, 0.88]],
+
+Cell["Figure 5: HRC and HV hardness against HB hardness", "Section"],
 
 Cell[BoxData[
  RowBox[{
   RowBox[{"(*", 
-   RowBox[{"\:0420\:0438\:0441", ".5"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Fig", ".5"}], "*)"}], "\[IndentingNewLine]", 
   RowBox[{
    RowBox[{
     RowBox[{
@@ -4497,15 +4504,17 @@ Tn9jSAHvRRuWhhP4D4H3LJ4=
      Scaled[0.02]}, {
      Scaled[0.02], 
      Scaled[0.05]}},
-  Ticks->{Automatic, Automatic}]], "Code",
+  Ticks->{Automatic, Automatic}]], "Output",
  CellChangeTimes->{3.716235772808363*^9, 3.7162358148499575`*^9, 
   3.716235848480529*^9},
  Background->RGBColor[0.88, 1, 0.88]],
 
+Cell["Figure 6: durability factor", "Section"],
+
 Cell[BoxData[
  RowBox[{
   RowBox[{"(*", 
-   RowBox[{"\:0420\:0438\:0441", ".6"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Fig", ".6"}], "*)"}], "\[IndentingNewLine]", 
   RowBox[{
    RowBox[{
     RowBox[{
@@ -4586,13 +4595,13 @@ Cell[BoxData[
     RowBox[{"g12", " ", "=", 
      RowBox[{"Show", "[", 
       RowBox[{
-       RowBox[{"ListPlot", "[", "data62", "]"}], ",", 
+       RowBox[{"ListPlot", "[", "data62", "]"}], ",", "\[IndentingNewLine]", 
        RowBox[{"Plot", "[", 
         RowBox[{
          RowBox[{"fun", "[", "x", "]"}], ",", 
          RowBox[{"{", 
           RowBox[{"x", ",", "409", ",", "600"}], "}"}], ",", 
-         RowBox[{"PlotStyle", "\[Rule]", "Dotted"}]}], "]"}], ",", " ", 
+         RowBox[{"PlotStyle", "\[Rule]", "Dotted"}]}], "]"}], ",", "\[IndentingNewLine]", " ", 
        RowBox[{"PlotRange", "\[Rule]", 
         RowBox[{"{", 
          RowBox[{
@@ -4712,17 +4721,19 @@ bVfQLh2lHdtRxpaF0v3VvqqTNNL31BeXPgqh++s0zszR9rFJbXWm/R+YAUqP
      Scaled[0.02]}, {
      Scaled[0.02], 
      Scaled[0.05]}},
-  Ticks->{Automatic, Automatic}]], "Code",
+  Ticks->{Automatic, Automatic}]], "Output",
  CellChangeTimes->{{3.7162364223140335`*^9, 3.7162364633586893`*^9}, 
    3.716236542208432*^9, 3.7162365935517845`*^9, {3.7162366317564187`*^9, 
    3.716236722740964*^9}, 3.7162370581034155`*^9, {3.7162370968282824`*^9, 
    3.716237107438374*^9}},
  Background->RGBColor[0.88, 1, 0.88]],
 
+Cell["Figure 7: base number of cycles against hardness", "Section"],
+
 Cell[BoxData[
  RowBox[{
   RowBox[{"(*", 
-   RowBox[{"\:0420\:0438\:0441", ".7"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Fig", ".7"}], "*)"}], "\[IndentingNewLine]", 
   RowBox[{
    RowBox[{
     RowBox[{
@@ -4915,7 +4926,7 @@ wUnXarRB59aDEnTVhc1NIvTZpL78MXSpudKuOnT8wXy5HB3ntv5DPfp/u8tA
      Scaled[0.02]}, {
      Scaled[0.02], 
      Scaled[0.05]}},
-  Ticks->{Automatic, Automatic}]], "Code",
+  Ticks->{Automatic, Automatic}]], "Output",
  CellChangeTimes->{{3.716237393845008*^9, 3.7162374626696005`*^9}, {
   3.716237502774398*^9, 3.716237518020092*^9}},
  Background->RGBColor[0.88, 1, 0.88]]
@@ -4926,41 +4937,3 @@ FrontEndVersion->"11.0 for Microsoft Windows (64-bit) (July 28, 2016)",
 StyleDefinitions->"Default.nb"
 ]
 (* End of Notebook Content *)
-
-(* Internal cache information *)
-(*CellTagsOutline
-CellTagsIndex->{}
-*)
-(*CellTagsIndex
-CellTagsIndex->{}
-*)
-(*NotebookFileOutline
-Notebook[{
-Cell[CellGroupData[{
-Cell[580, 22, 12523, 356, 501, "Code"],
-Cell[13106, 380, 12890, 227, 176, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[26033, 612, 11203, 322, 447, "Code"],
-Cell[37239, 936, 12351, 218, 256, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[49627, 1159, 15733, 461, 645, "Code"],
-Cell[65363, 1622, 17500, 304, 256, "Output"]
-}, Open  ]],
-Cell[82878, 1929, 15680, 455, 645, "Code"],
-Cell[98561, 2386, 17650, 308, 194, "Code"],
-Cell[116214, 2696, 15665, 455, 645, "Code"],
-Cell[131882, 3153, 19820, 343, 261, "Code"],
-Cell[151705, 3498, 15607, 456, 645, "Code"],
-Cell[167315, 3956, 19526, 338, 261, "Code"],
-Cell[186844, 4296, 3519, 101, 195, "Code"],
-Cell[190366, 4399, 5433, 103, 270, "Code"],
-Cell[195802, 4504, 3702, 105, 195, "Code"],
-Cell[199507, 4611, 5734, 108, 408, "Code"],
-Cell[205244, 4721, 3284, 96, 195, "Code"],
-Cell[208531, 4819, 5295, 101, 270, "Code"]
-}
-]
-*)
-

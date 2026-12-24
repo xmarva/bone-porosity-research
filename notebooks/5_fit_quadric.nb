@@ -5,19 +5,17 @@
 
 (* CreatedBy='Mathematica 11.0' *)
 
-(*CacheID: 234*)
-(* Internal cache information:
-NotebookFileLineBreakTest
-NotebookFileLineBreakTest
-NotebookDataPosition[       158,          7]
-NotebookDataLength[     14199,        369]
-NotebookOptionsPosition[     13648,        346]
-NotebookOutlinePosition[     13991,        361]
-CellTagsIndexPosition[     13948,        358]
-WindowFrame->Normal*)
-
 (* Beginning of Notebook Content *)
 Notebook[{
+
+Cell["5. Fit a quadric surface", "Title"],
+
+Cell["Ray-counting pipeline, step 4", "Subtitle"],
+
+Cell["Fits the surface a x^2 + b y^2 + c z^2 + d x y + e y z + f x z + g x + h y + i z + j = 0 to a set of points by least squares. For an ellipsoid, the first six coefficients give the tensor. Here the method is tried on 30 random points.", "Text"],
+
+Cell["Points", "Section"],
+
 Cell[BoxData[{
  RowBox[{
   RowBox[{"X", " ", "=", " ", 
@@ -46,6 +44,8 @@ Cell[BoxData[{
  CellChangeTimes->{{3.718790437236725*^9, 3.718790454052054*^9}, {
   3.7187904859993086`*^9, 3.7187905164513016`*^9}, {3.7187930684919786`*^9, 
   3.718793073284096*^9}, {3.7187931859620457`*^9, 3.71879321626938*^9}}],
+
+Cell["Squared error", "Section"],
 
 Cell[BoxData[
  RowBox[{
@@ -99,6 +99,10 @@ Cell[BoxData[
   3.71879139864106*^9}, {3.718793117713333*^9, 3.7187931180652485`*^9}, {
   3.7187932209383125`*^9, 3.7187932225030823`*^9}}],
 
+Cell["Derivatives", "Section"],
+
+Cell["At the minimum, the derivative by every coefficient is zero.", "Text"],
+
 Cell[BoxData[{
  RowBox[{
   RowBox[{"Pa", " ", "=", 
@@ -144,8 +148,11 @@ Cell[BoxData[{
    3.718795152157638*^9, 3.7187952154892807`*^9}, {3.718796875326703*^9, 
    3.7187968758173776`*^9}}],
 
-Cell[CellGroupData[{
+Cell["Matrix of the linear system", "Section"],
 
+Cell["Pj is not defined above, so the last equation in this cell is only a placeholder.", "Text"],
+
+Cell[CellGroupData[{
 Cell[BoxData[
  RowBox[{"Co", "=", 
   RowBox[{"Normal", "[", 
@@ -279,23 +286,26 @@ Cell[BoxData[
   3.7187938118651686`*^9, {3.7187938456748667`*^9, 3.7187938739144278`*^9}, 
    3.7187942289711256`*^9, {3.71879479769094*^9, 3.7187948193632317`*^9}, {
    3.7187954798200493`*^9, 3.7187954926366434`*^9}, 3.718796895284917*^9}]
-}, Open  ]],
+}, Open]],
+
+Cell["Solution", "Section"],
+
+Cell["The surface does not change when all coefficients are multiplied by the same number, so j stays free and the others are expressed through it.", "Text"],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"Solve", "[", 
   RowBox[{
    RowBox[{"{", 
     RowBox[{
-     RowBox[{"Pa", "\[Equal]", "0"}], " ", "&&", 
-     RowBox[{"Pb", "\[Equal]", "0"}], " ", "&&", 
-     RowBox[{"Pc", "\[Equal]", "0"}], " ", "&&", 
-     RowBox[{"Pd", "\[Equal]", "0"}], " ", "&&", 
-     RowBox[{"Pe", "\[Equal]", "0"}], " ", "&&", 
-     RowBox[{"Pf", "\[Equal]", "0"}], " ", "&&", 
-     RowBox[{"Pg", "\[Equal]", "0"}], " ", "&&", 
-     RowBox[{"Ph", "\[Equal]", "0"}], " ", "&&", 
+     RowBox[{"Pa", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
+     RowBox[{"Pb", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
+     RowBox[{"Pc", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
+     RowBox[{"Pd", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
+     RowBox[{"Pe", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
+     RowBox[{"Pf", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
+     RowBox[{"Pg", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
+     RowBox[{"Ph", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
      RowBox[{"Pii", "\[Equal]", "0"}]}], " ", "}"}], ",", 
    RowBox[{"{", 
     RowBox[{
@@ -342,7 +352,7 @@ Cell[BoxData[
    3.7187930051200705`*^9, 3.718793086506421*^9, 3.7187931299958067`*^9, 
    3.718793228565282*^9, 3.7187938504714346`*^9, {3.718796898203886*^9, 
    3.718796907172344*^9}}]
-}, Open  ]]
+}, Open]]
 },
 WindowSize->{1366, 685},
 WindowMargins->{{-8, Automatic}, {Automatic, -8}},
@@ -350,28 +360,3 @@ FrontEndVersion->"11.0 for Microsoft Windows (64-bit) (July 28, 2016)",
 StyleDefinitions->"Default.nb"
 ]
 (* End of Notebook Content *)
-
-(* Internal cache information *)
-(*CellTagsOutline
-CellTagsIndex->{}
-*)
-(*CellTagsIndex
-CellTagsIndex->{}
-*)
-(*NotebookFileOutline
-Notebook[{
-Cell[558, 20, 956, 27, 121, "Input"],
-Cell[1517, 49, 1797, 50, 47, "Input"],
-Cell[3317, 101, 1703, 43, 343, "Input"],
-Cell[CellGroupData[{
-Cell[5045, 148, 1503, 30, 47, "Input"],
-Cell[6551, 180, 4769, 100, 193, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[11357, 285, 958, 21, 47, "Input"],
-Cell[12318, 308, 1314, 35, 30, "Output"]
-}, Open  ]]
-}
-]
-*)
-

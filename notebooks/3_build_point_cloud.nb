@@ -5,19 +5,31 @@
 
 (* CreatedBy='Mathematica 11.0' *)
 
-(*CacheID: 234*)
-(* Internal cache information:
-NotebookFileLineBreakTest
-NotebookFileLineBreakTest
-NotebookDataPosition[       158,          7]
-NotebookDataLength[     12288,        328]
-NotebookOptionsPosition[     11932,        311]
-NotebookOutlinePosition[     12275,        326]
-CellTagsIndexPosition[     12232,        323]
-WindowFrame->Normal*)
-
 (* Beginning of Notebook Content *)
 Notebook[{
+
+Cell["3. Build a point cloud", "Title"],
+
+Cell["Ray-counting pipeline, step 3", "Subtitle"],
+
+Cell["Places a point on every ray at a distance equal to its voxel count, which turns the counts into a 3D shape. Random numbers from 0 to 7 stand in for real counts.", "Text"],
+
+Cell["Names used below", "Section"],
+
+Cell["Bin: voxel counts, one per ray", "Item"],
+
+Cell["n: number of angular steps in a full circle", "Item"],
+
+Cell["\:03b8, \:03c6: angles of the rays", "Item"],
+
+Cell["cossin, sinsin, cos: factors that turn a distance into x, y and z", "Item"],
+
+Cell["Known issue", "Section"],
+
+Cell["The z factor uses Cos[\:03b8], but with x and y defined as below it has to be Cos[\:03c6]. The points therefore do not lie at the distance given by the count. Notebook 6 uses the correct formula.", "Text"],
+
+Cell["Coordinates of the points", "Section"],
+
 Cell[BoxData[{
  RowBox[{
   RowBox[{"Angle", "=", 
@@ -198,8 +210,9 @@ Cell[BoxData[{
    3.717230568191151*^9}, {3.7172306221720114`*^9, 3.717230622578391*^9}, {
    3.7172308698460426`*^9, 3.7172309068457003`*^9}}],
 
-Cell[CellGroupData[{
+Cell["Plot", "Section"],
 
+Cell[CellGroupData[{
 Cell[BoxData[{
  RowBox[{
   RowBox[{"xyz", "=", 
@@ -307,7 +320,7 @@ Zw+4XPHffwG2U6rM
    0.10417089387289286`, -2.262529207996013}]], "Output",
  CellChangeTimes->{3.717230766075657*^9, 3.7172308067378464`*^9, 
   3.717230865488022*^9, 3.7172309105052867`*^9}]
-}, Open  ]]
+}, Open]]
 },
 WindowSize->{1366, 685},
 WindowMargins->{{-8, Automatic}, {Automatic, -8}},
@@ -315,22 +328,3 @@ FrontEndVersion->"11.0 for Microsoft Windows (64-bit) (July 28, 2016)",
 StyleDefinitions->"Default.nb"
 ]
 (* End of Notebook Content *)
-
-(* Internal cache information *)
-(*CellTagsOutline
-CellTagsIndex->{}
-*)
-(*CellTagsIndex
-CellTagsIndex->{}
-*)
-(*NotebookFileOutline
-Notebook[{
-Cell[558, 20, 5981, 178, 565, "Input"],
-Cell[CellGroupData[{
-Cell[6564, 202, 660, 19, 84, "Input"],
-Cell[7227, 223, 4689, 85, 255, "Output"]
-}, Open  ]]
-}
-]
-*)
-

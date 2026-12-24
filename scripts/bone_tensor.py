@@ -1,4 +1,4 @@
-"""Fabric tensor of the bone scan stored in Porosity/First.nb.
+"""Fabric tensor of the bone scan stored in notebooks/bone_scan.nb.
 
 Two estimators on the same data:
   rays  the notebook method: count bone voxels on rays from a centre, fit a quadric (index bounds checked)
@@ -126,7 +126,7 @@ def synthetic():
 
 def load_bone():
     """The scan cropped to its central 100 x 100 x 100 cube, and the bone/pore threshold."""
-    v = load_volume(ROOT / "Porosity" / "First.nb")
+    v = load_volume(ROOT / "notebooks" / "bone_scan.nb")
     return v[:, :, 14:114].astype(float), otsu(v)
 
 

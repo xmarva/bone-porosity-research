@@ -5,19 +5,14 @@
 
 (* CreatedBy='Mathematica 11.0' *)
 
-(*CacheID: 234*)
-(* Internal cache information:
-NotebookFileLineBreakTest
-NotebookFileLineBreakTest
-NotebookDataPosition[       158,          7]
-NotebookDataLength[    159546,       2828]
-NotebookOptionsPosition[    158893,       2804]
-NotebookOutlinePosition[    159236,       2819]
-CellTagsIndexPosition[    159193,       2816]
-WindowFrame->Normal*)
-
 (* Beginning of Notebook Content *)
 Notebook[{
+
+Cell["Pipeline in one cell, 3 degree step", "Title"],
+
+Cell["Draft", "Subtitle"],
+
+Cell["The same code as in pipeline_15_degrees with a finer angular step.", "Text"],
 
 Cell[CellGroupData[{
 Cell[BoxData[{
@@ -2800,7 +2795,7 @@ EZEd
  CellChangeTimes->{3.7173045744353747`*^9, 3.7173048368951464`*^9, 
   3.717305742635776*^9, 3.717312407767372*^9, 3.7173129588491697`*^9, 
   3.717313218312279*^9, 3.7173133801822886`*^9, 3.717313753437828*^9}]
-}, Open  ]]
+}, Open]]
 },
 WindowSize->{1366, 685},
 WindowMargins->{{-8, Automatic}, {Automatic, -8}},
@@ -2808,29 +2803,3 @@ FrontEndVersion->"11.0 for Microsoft Windows (64-bit) (July 28, 2016)",
 StyleDefinitions->"Default.nb"
 ]
 (* End of Notebook Content *)
-
-(* Internal cache information *)
-(*CellTagsOutline
-CellTagsIndex->{}
-*)
-(*CellTagsIndex
-CellTagsIndex->{}
-*)
-(*NotebookFileOutline
-Notebook[{
-Cell[CellGroupData[{
-Cell[580, 22, 13141, 369, 1535, "Input"],
-Cell[13724, 393, 514, 9, 21, "Message"],
-Cell[14241, 404, 523, 10, 21, "Message"],
-Cell[14767, 416, 512, 9, 21, "Message"],
-Cell[15282, 427, 518, 9, 21, "Message"],
-Cell[15803, 438, 511, 9, 21, "Message"],
-Cell[16317, 449, 512, 9, 21, "Message"],
-Cell[16832, 460, 520, 9, 21, "Message"],
-Cell[17355, 471, 510, 9, 21, "Message"],
-Cell[17868, 482, 141009, 2319, 335, "Output"]
-}, Open  ]]
-}
-]
-*)
-

@@ -5,19 +5,15 @@
 
 (* CreatedBy='Mathematica 11.0' *)
 
-(*CacheID: 234*)
-(* Internal cache information:
-NotebookFileLineBreakTest
-NotebookFileLineBreakTest
-NotebookDataPosition[       158,          7]
-NotebookDataLength[     59455,       1343]
-NotebookOptionsPosition[     57993,       1293]
-NotebookOutlinePosition[     58334,       1308]
-CellTagsIndexPosition[     58291,       1305]
-WindowFrame->Normal*)
-
 (* Beginning of Notebook Content *)
 Notebook[{
+
+Cell["Ball test, 7.5 degree step", "Title"],
+
+Cell["Draft", "Subtitle"],
+
+Cell["Rays and point cloud for a ball with a radius of 8 voxels, and an unfinished attempt to get the ellipsoid from the spread of the points. The saved counts include 12, 13 and 15, although 9 is the most a ray can cross. This comes from the index bounds issue described in notebook 6.", "Text"],
+
 Cell[BoxData[
  RowBox[{
   RowBox[{"Bin", "=", 
@@ -29,7 +25,6 @@ Cell[BoxData[
   3.717314285684972*^9, 3.7173142896165905`*^9}}],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[{
  RowBox[{
   RowBox[{"Cube", " ", "=", 
@@ -744,10 +739,9 @@ xjsxXvQv8jmRT/Tfgn4m5gvjQ9v/F+Om8vA=
    2.3561772884651893`}]], "Output",
  CellChangeTimes->{3.7173141365904884`*^9, 3.717314216890505*^9, 
   3.717314308016817*^9, 3.717314989180413*^9, 3.71732734409999*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{"ListPointPlot3D", "[", 
@@ -889,10 +883,9 @@ xjsxXvQv8jmRT/Tfgn4m5gvjQ9v/F+Om8vA=
  CellChangeTimes->{
   3.7173273933378754`*^9, {3.7173274256621304`*^9, 3.717327432525716*^9}, 
    3.71732748252748*^9, {3.7173275138625755`*^9, 3.7173275214013247`*^9}}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"Dim", " ", "=", 
   RowBox[{
@@ -906,10 +899,9 @@ Cell[BoxData["1139"], "Output",
  CellChangeTimes->{
   3.717316433161263*^9, {3.7173165306878157`*^9, 3.717316548606016*^9}, 
    3.717316783197585*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{"XYZ", "[", 
@@ -920,7 +912,7 @@ Cell[BoxData[
 
 Cell[BoxData["0"], "Output",
  CellChangeTimes->{3.7173166816079865`*^9, 3.717316727297435*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[BoxData[{
  RowBox[{
@@ -969,7 +961,6 @@ Cell[BoxData[{
   3.7173174606658983`*^9, 3.717317464402916*^9}}],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"Xsum", "=", 
   RowBox[{
@@ -1265,10 +1256,9 @@ Cell[BoxData[
   3.7173181882458296`*^9, {3.7173182393120155`*^9, 3.7173182524467163`*^9}, {
    3.717318324163495*^9, 3.7173183332069626`*^9}, 3.7173183865928335`*^9, 
    3.7173184243152*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{"XYZ", "[", 
@@ -1278,7 +1268,7 @@ Cell[BoxData[
 
 Cell[BoxData["0"], "Output",
  CellChangeTimes->{{3.717318296917595*^9, 3.717318311093249*^9}}]
-}, Open  ]],
+}, Open]],
 
 Cell[BoxData[
  RowBox[{
@@ -1297,55 +1287,3 @@ FrontEndVersion->"11.0 for Microsoft Windows (64-bit) (July 28, 2016)",
 StyleDefinitions->"Default.nb"
 ]
 (* End of Notebook Content *)
-
-(* Internal cache information *)
-(*CellTagsOutline
-CellTagsIndex->{}
-*)
-(*CellTagsIndex
-CellTagsIndex->{}
-*)
-(*NotebookFileOutline
-Notebook[{
-Cell[558, 20, 319, 8, 47, "Input"],
-Cell[CellGroupData[{
-Cell[902, 32, 12040, 349, 1406, "Input"],
-Cell[12945, 383, 437, 8, 21, "Message"],
-Cell[13385, 393, 443, 8, 21, "Message"],
-Cell[13831, 403, 437, 8, 21, "Message"],
-Cell[14271, 413, 441, 8, 21, "Message"],
-Cell[14715, 423, 437, 8, 21, "Message"],
-Cell[15155, 433, 435, 8, 21, "Message"],
-Cell[15593, 443, 443, 8, 21, "Message"],
-Cell[16039, 453, 435, 8, 21, "Message"],
-Cell[16477, 463, 12387, 159, 373, "Output"],
-Cell[28867, 624, 6925, 121, 324, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[35829, 750, 661, 19, 68, "Input"],
-Cell[36493, 771, 6908, 119, 231, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[43438, 895, 315, 7, 47, "Input"],
-Cell[43756, 904, 150, 3, 30, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[43943, 912, 250, 6, 30, "Input"],
-Cell[44196, 920, 94, 1, 30, "Output"]
-}, Open  ]],
-Cell[44305, 924, 1019, 28, 66, "Input"],
-Cell[45327, 954, 489, 14, 69, "Input"],
-Cell[CellGroupData[{
-Cell[45841, 972, 1011, 27, 47, "Input"],
-Cell[46855, 1001, 10397, 265, 131, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[57289, 1271, 197, 5, 30, "Input"],
-Cell[57489, 1278, 94, 1, 30, "Output"]
-}, Open  ]],
-Cell[57598, 1282, 232, 5, 47, "Input"],
-Cell[57833, 1289, 156, 2, 47, "Input"]
-}
-]
-*)
-

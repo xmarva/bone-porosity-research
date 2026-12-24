@@ -61,11 +61,11 @@ With a single centre, as in the notebooks, the answer depends on where the rays 
 
 ## Data
 
-`Porosity/First.nb` loads a 16-bit scan of a bone sample, 100 × 100 × 128 voxels, and shows it as a volume, as slices and in an interactive slice viewer. The raw file is not in the repository, but the full volume is stored inside the notebook. The voxel size and scan settings are not recorded.
+[`notebooks/bone_scan.nb`](notebooks/bone_scan.nb) loads a 16-bit scan of a bone sample, 100 × 100 × 128 voxels, and shows it as a volume, as slices and in an interactive slice viewer. The raw file is not in the repository, but the full volume is stored inside the notebook. The voxel size and scan settings are not recorded.
 
 ## Check on a ball
 
-A ball looks the same from every side, so all three eigenvalues should be equal. `3D-MIL/TestApprox.nb` runs the pipeline on a ball with a radius of 8 voxels:
+A ball looks the same from every side, so all three eigenvalues should be equal. [`6_ball_test.nb`](notebooks/6_ball_test.nb) runs the pipeline on a ball with a radius of 8 voxels:
 
 | | Eigenvalues |
 |---|---|
@@ -79,35 +79,41 @@ This test checks the geometry of the code. It does not show whether the method c
 
 ## Notebooks
 
-### `3D-MIL`: the main pipeline
+Start with the numbered notebooks. Each one explains what it does, what the variables mean and which problems it has. The code and the saved results are the original ones.
 
 | Notebook | Contents |
 |---|---|
-| `Part_1_Cubenization` | Crops a volume to a cube and makes it binary |
-| `Part_2_PoresCounting` | Counts voxels along rays from the centre |
-| `Part_3_DataDistribution` | Turns counts and angles into a 3D point cloud |
-| `Complete_3D_Distribution` | Parts 1–3 together on a random volume |
-| `Experiment`, `Compile_3D` | The same pipeline in one cell, with 15° and 3° steps |
-| `Approx` | Least-squares fit of a quadric surface to random points |
-| `Test1` | The pipeline on a ball, with a 7.5° step |
-| `TestApprox` | The full chain on a ball: rays, surface fit, tensor, eigenvalues |
-| `2D-pixels`, `3D`, `22`, `Kak_eto_bylo` | Early drafts |
+| [`1_prepare_volume`](notebooks/1_prepare_volume.nb) | Crops a volume to a cube and makes it binary |
+| [`2_count_voxels_on_rays`](notebooks/2_count_voxels_on_rays.nb) | Counts voxels along rays from the centre |
+| [`3_build_point_cloud`](notebooks/3_build_point_cloud.nb) | Turns counts and angles into a 3D point cloud |
+| [`4_pipeline_on_random_volume`](notebooks/4_pipeline_on_random_volume.nb) | Steps 1 to 3 together on a random volume |
+| [`5_fit_quadric`](notebooks/5_fit_quadric.nb) | Least-squares fit of a quadric surface to random points |
+| [`6_ball_test`](notebooks/6_ball_test.nb) | The full chain on a ball: rays, surface fit, tensor, eigenvalues |
+| [`bone_scan`](notebooks/bone_scan.nb) | Shows the bone scan and measures the areas of connected regions in one slice |
 
-`3D-MIL/R/Interpol` holds point coordinates exported to CSV and the start of an R notebook.
+### Drafts
 
-### `Porosity`: the bone scan
+[`notebooks/drafts`](notebooks/drafts) keeps earlier versions. Some of their cells are unfinished and do not run.
 
-`First.nb` views the scan and measures the areas of connected regions in one slice.
+| File | Contents |
+|---|---|
+| `pipeline_15_degrees`, `pipeline_3_degrees` | The pipeline in one cell, with two angular steps |
+| `ball_7.5_degrees` | The ball test with a 7.5° step |
+| `ray_counting_steps`, `ray_counting_steps_short` | How the ray counting was built |
+| `voxel_indexing` | First tests of addressing voxels in a 3D list |
+| `point_cloud_experiments` | First attempts at the 3D points |
+| `r_export` | Point coordinates exported to CSV and the start of an R notebook |
+| `test_image.pdf` | A test image: a black grid with one white cell |
 
-### `Interpolation`: a separate exercise
+### A separate exercise
 
-Curves read from gear design charts and fitted with quadratic polynomials. It is not related to bone.
+[`Interpolation`](Interpolation) is not related to bone. [`gear_chart_curves`](Interpolation/gear_chart_curves.nb) holds curves read from gear design charts and fitted with quadratic polynomials. The scanned charts are next to it.
 
 ## Open the files
 
-The `.nb` files were made with Mathematica 11. They open in Mathematica or in the free [Wolfram Player](https://www.wolfram.com/player/). `First.nb` is 56 MB, so it takes a while to load, and it imports the scan from a local path that has to be changed before a re-run.
+The `.nb` files were made with Mathematica 11. They open in Mathematica or in the free [Wolfram Player](https://www.wolfram.com/player/). GitHub shows only their source text. `bone_scan.nb` is 56 MB, so it takes a while to load. What to change before a re-run is written at its top.
 
-The Python scripts read the scan stored in `First.nb`, so they work without Mathematica:
+The Python scripts read the scan stored in `bone_scan.nb`, so they work without Mathematica:
 
 ```bash
 pip install numpy scipy matplotlib
@@ -123,3 +129,4 @@ python scripts/bone_tensor.py figure    # figure with the result
 - [ ] Find the voxel size and scan settings of the sample
 - [ ] Count boundary crossings instead of voxels in the notebooks
 - [ ] Fix the lower bound check in the notebooks
+- [ ] Fix the z coordinate in notebooks 3 and 4: it uses the wrong angle
