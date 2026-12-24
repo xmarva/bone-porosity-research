@@ -5,19 +5,14 @@
 
 (* CreatedBy='Mathematica 11.0' *)
 
-(*CacheID: 234*)
-(* Internal cache information:
-NotebookFileLineBreakTest
-NotebookFileLineBreakTest
-NotebookDataPosition[       158,          7]
-NotebookDataLength[     22926,        594]
-NotebookOptionsPosition[     22278,        570]
-NotebookOutlinePosition[     22621,        585]
-CellTagsIndexPosition[     22578,        582]
-WindowFrame->Normal*)
-
 (* Beginning of Notebook Content *)
 Notebook[{
+
+Cell["Pipeline in one cell, 15 degree step", "Title"],
+
+Cell["Draft", "Subtitle"],
+
+Cell["Steps 1 to 3 on a random volume, written with helper functions. Notebook 6 has the same structure.", "Text"],
 
 Cell[CellGroupData[{
 Cell[BoxData[{
@@ -566,7 +561,7 @@ fZKl/5H9X248e8Xm7CAgSfcn3fJ85b7+C2F7vx8=
  CellChangeTimes->{3.7173045744353747`*^9, 3.7173048368951464`*^9, 
   3.717305742635776*^9, 3.717312407767372*^9, 3.7173129588491697`*^9, 
   3.717313218312279*^9}]
-}, Open  ]]
+}, Open]]
 },
 WindowSize->{1366, 685},
 WindowMargins->{{-8, Automatic}, {Automatic, -8}},
@@ -574,29 +569,3 @@ FrontEndVersion->"11.0 for Microsoft Windows (64-bit) (July 28, 2016)",
 StyleDefinitions->"Default.nb"
 ]
 (* End of Notebook Content *)
-
-(* Internal cache information *)
-(*CellTagsOutline
-CellTagsIndex->{}
-*)
-(*CellTagsIndex
-CellTagsIndex->{}
-*)
-(*NotebookFileOutline
-Notebook[{
-Cell[CellGroupData[{
-Cell[580, 22, 12983, 366, 1535, "Input"],
-Cell[13566, 390, 468, 9, 21, "Message"],
-Cell[14037, 401, 474, 9, 21, "Message"],
-Cell[14514, 412, 468, 9, 21, "Message"],
-Cell[14985, 423, 474, 9, 21, "Message"],
-Cell[15462, 434, 468, 9, 21, "Message"],
-Cell[15933, 445, 464, 9, 21, "Message"],
-Cell[16400, 456, 472, 9, 21, "Message"],
-Cell[16875, 467, 466, 9, 21, "Message"],
-Cell[17344, 478, 4918, 89, 291, "Output"]
-}, Open  ]]
-}
-]
-*)
-

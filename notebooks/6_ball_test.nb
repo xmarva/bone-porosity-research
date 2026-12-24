@@ -5,19 +5,25 @@
 
 (* CreatedBy='Mathematica 11.0' *)
 
-(*CacheID: 234*)
-(* Internal cache information:
-NotebookFileLineBreakTest
-NotebookFileLineBreakTest
-NotebookDataPosition[       158,          7]
-NotebookDataLength[    331954,       6030]
-NotebookOptionsPosition[    330016,       5964]
-NotebookOutlinePosition[    330357,       5979]
-CellTagsIndexPosition[    330314,       5976]
-WindowFrame->Normal*)
-
 (* Beginning of Notebook Content *)
 Notebook[{
+
+Cell["6. Check on a ball", "Title"],
+
+Cell["Ray-counting pipeline, all steps", "Subtitle"],
+
+Cell["Runs the whole chain on a ball with a radius of 8 voxels: rays, point cloud, surface fit, tensor, eigenvalues. A ball looks the same from every side, so all three eigenvalues should be equal.", "Text"],
+
+Cell["Known issue", "Section"],
+
+Cell["Only the upper bound of each index is checked. Rays that leave the volume on the low side get zero or negative indices. Zero is not a voxel, and negative indices count from the end of the list, so some voxels are counted twice. To fix it, also require every index to be at least 1.", "Text"],
+
+Cell["Because of this the ball looks stretched: the eigenvalues are -0.159, -0.112 and -0.112 instead of three values near -0.156.", "Text"],
+
+Cell["The error messages saved with the original run were removed from this notebook. The code and the results are unchanged.", "Text"],
+
+Cell["Test volume", "Section"],
+
 Cell[BoxData[
  RowBox[{
   RowBox[{"Bin", "=", 
@@ -28,8 +34,11 @@ Cell[BoxData[
  CellChangeTimes->{{3.7173140366486874`*^9, 3.7173140758994336`*^9}, {
   3.717314285684972*^9, 3.7173142896165905`*^9}}],
 
-Cell[CellGroupData[{
+Cell["Rays and point cloud", "Section"],
 
+Cell["X, Y, Z give the offset from the centre, newX, newY, newZ the voxel index, and Checking tests that the index is inside the volume. CrossCountList holds the counts and XYZ the points.", "Text"],
+
+Cell[CellGroupData[{
 Cell[BoxData[{
  RowBox[{
   RowBox[{"Cube", " ", "=", 
@@ -213,17 +222,17 @@ Cell[BoxData[{
       RowBox[{"tetha", "=", "0"}], ",", 
       RowBox[{"tetha", "<", 
        RowBox[{"2", "*", "Pi"}]}], ",", 
-      RowBox[{"tetha", "+=", "Angle"}], ",", 
+      RowBox[{"tetha", "+=", "Angle"}], ",", "\[IndentingNewLine]", 
       RowBox[{
        RowBox[{"For", "[", 
         RowBox[{
          RowBox[{"i", "=", "1"}], ",", 
          RowBox[{"i", "<", "M"}], ",", 
-         RowBox[{"i", "++"}], ",", 
+         RowBox[{"i", "++"}], ",", "\[IndentingNewLine]", 
          RowBox[{"If", "[", 
           RowBox[{
            RowBox[{"Checking", "[", 
-            RowBox[{"i", ",", "tetha", ",", "phi"}], "]"}], ",", 
+            RowBox[{"i", ",", "tetha", ",", "phi"}], "]"}], ",", "\[IndentingNewLine]", 
            RowBox[{"LinePointList", "=", 
             RowBox[{"Append", "[", 
              RowBox[{"LinePointList", ",", 
@@ -241,12 +250,12 @@ Cell[BoxData[{
                RowBox[{"[", 
                 RowBox[{"newZ", "[", 
                  RowBox[{"i", ",", "tetha", ",", "phi"}], "]"}], "]"}], 
-               "]"}]}], "]"}]}]}], "]"}]}], "]"}], ";", 
+               "]"}]}], "]"}]}]}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", 
        RowBox[{"CrossCountList", "=", 
         RowBox[{"Append", "[", 
          RowBox[{"CrossCountList", ",", 
           RowBox[{"Count", "[", 
-           RowBox[{"LinePointList", ",", "1"}], "]"}]}], "]"}]}], ";", 
+           RowBox[{"LinePointList", ",", "1"}], "]"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
        RowBox[{"LinePointList", "=", 
         RowBox[{"{", "}"}]}]}]}], "]"}]}], "]"}], 
   ";"}], "\[IndentingNewLine]", 
@@ -342,12 +351,12 @@ Cell[BoxData[{
    RowBox[{
     RowBox[{"j", "=", "1"}], ",", 
     RowBox[{"j", "\[LessEqual]", "NPhi"}], ",", 
-    RowBox[{"j", "++"}], ",", 
+    RowBox[{"j", "++"}], ",", "\[IndentingNewLine]", 
     RowBox[{"For", "[", 
      RowBox[{
       RowBox[{"i", "=", "1"}], ",", 
       RowBox[{"i", "<=", "NTetha"}], ",", 
-      RowBox[{"i", "++"}], ",", " ", 
+      RowBox[{"i", "++"}], ",", "\[IndentingNewLine]", " ", 
       RowBox[{"SphericalCoordinates", "=", 
        RowBox[{"Append", "[", 
         RowBox[{"SphericalCoordinates", ",", 
@@ -382,110 +391,6 @@ Cell[BoxData[{
    3.717314911035511*^9}, {3.717314946953492*^9, 3.717314966072638*^9}, {
    3.717327321127535*^9, 3.717327323988411*^9}, 3.7173273786317363`*^9, {
    3.7188174271247563`*^9, 3.718817430998954*^9}, 3.7188264832580976`*^9}],
-
-Cell[BoxData[
- TemplateBox[{
-  "Part","partd",
-   "\"Part specification \\!\\(\\*RowBox[{\\\"List\\\", \\\"\
-\[LeftDoubleBracket]\\\", \\\"37\\\", \\\"\[RightDoubleBracket]\\\"}]\\) is \
-longer than depth of object.\"",2,24,1,19520138937229094798,"Local"},
-  "MessageTemplate"]], "Message", "MSG",
- CellChangeTimes->{3.717314103516122*^9, 3.7173141924697175`*^9, 
-  3.717314297383181*^9, 3.71731497257158*^9, 3.7173273288886456`*^9, 
-  3.718793352086217*^9, 3.718816160727927*^9, 3.718816623870305*^9, 
-  3.718817435409427*^9, 3.7188180715199428`*^9, 3.718819064969446*^9, 
-  3.7188265034010744`*^9}],
-
-Cell[BoxData[
- TemplateBox[{
-  "Part","partw",
-   "\"Part \\!\\(\\*RowBox[{\\\"37\\\"}]\\) of \\!\\(\\*RowBox[{\\\"List\\\", \
-\\\"\[LeftDoubleBracket]\\\", \\\"37\\\", \\\"\[RightDoubleBracket]\\\"}]\\) \
-does not exist.\"",2,24,2,19520138937229094798,"Local"},
-  "MessageTemplate"]], "Message", "MSG",
- CellChangeTimes->{3.717314103516122*^9, 3.7173141924697175`*^9, 
-  3.717314297383181*^9, 3.71731497257158*^9, 3.7173273288886456`*^9, 
-  3.718793352086217*^9, 3.718816160727927*^9, 3.718816623870305*^9, 
-  3.718817435409427*^9, 3.7188180715199428`*^9, 3.718819064969446*^9, 
-  3.718826503451311*^9}],
-
-Cell[BoxData[
- TemplateBox[{
-  "Part","partd",
-   "\"Part specification \\!\\(\\*RowBox[{\\\"List\\\", \\\"\
-\[LeftDoubleBracket]\\\", \\\"37\\\", \\\"\[RightDoubleBracket]\\\"}]\\) is \
-longer than depth of object.\"",2,24,3,19520138937229094798,"Local"},
-  "MessageTemplate"]], "Message", "MSG",
- CellChangeTimes->{3.717314103516122*^9, 3.7173141924697175`*^9, 
-  3.717314297383181*^9, 3.71731497257158*^9, 3.7173273288886456`*^9, 
-  3.718793352086217*^9, 3.718816160727927*^9, 3.718816623870305*^9, 
-  3.718817435409427*^9, 3.7188180715199428`*^9, 3.718819064969446*^9, 
-  3.718826503471842*^9}],
-
-Cell[BoxData[
- TemplateBox[{
-  "Part","partw",
-   "\"Part \\!\\(\\*RowBox[{\\\"37\\\"}]\\) of \\!\\(\\*RowBox[{\\\"List\\\", \
-\\\"\[LeftDoubleBracket]\\\", \\\"37\\\", \\\"\[RightDoubleBracket]\\\"}]\\) \
-does not exist.\"",2,24,4,19520138937229094798,"Local"},
-  "MessageTemplate"]], "Message", "MSG",
- CellChangeTimes->{3.717314103516122*^9, 3.7173141924697175`*^9, 
-  3.717314297383181*^9, 3.71731497257158*^9, 3.7173273288886456`*^9, 
-  3.718793352086217*^9, 3.718816160727927*^9, 3.718816623870305*^9, 
-  3.718817435409427*^9, 3.7188180715199428`*^9, 3.718819064969446*^9, 
-  3.7188265034933662`*^9}],
-
-Cell[BoxData[
- TemplateBox[{
-  "Part","partd",
-   "\"Part specification \\!\\(\\*RowBox[{\\\"List\\\", \\\"\
-\[LeftDoubleBracket]\\\", \\\"37\\\", \\\"\[RightDoubleBracket]\\\"}]\\) is \
-longer than depth of object.\"",2,24,5,19520138937229094798,"Local"},
-  "MessageTemplate"]], "Message", "MSG",
- CellChangeTimes->{3.717314103516122*^9, 3.7173141924697175`*^9, 
-  3.717314297383181*^9, 3.71731497257158*^9, 3.7173273288886456`*^9, 
-  3.718793352086217*^9, 3.718816160727927*^9, 3.718816623870305*^9, 
-  3.718817435409427*^9, 3.7188180715199428`*^9, 3.718819064969446*^9, 
-  3.718826503514857*^9}],
-
-Cell[BoxData[
- TemplateBox[{
-  "General","stop",
-   "\"Further output of \\!\\(\\*StyleBox[RowBox[{\\\"Part\\\", \\\"::\\\", \
-\\\"partd\\\"}], \\\"MessageName\\\"]\\) will be suppressed during this \
-calculation.\"",2,24,6,19520138937229094798,"Local"},
-  "MessageTemplate"]], "Message", "MSG",
- CellChangeTimes->{3.717314103516122*^9, 3.7173141924697175`*^9, 
-  3.717314297383181*^9, 3.71731497257158*^9, 3.7173273288886456`*^9, 
-  3.718793352086217*^9, 3.718816160727927*^9, 3.718816623870305*^9, 
-  3.718817435409427*^9, 3.7188180715199428`*^9, 3.718819064969446*^9, 
-  3.7188265035322328`*^9}],
-
-Cell[BoxData[
- TemplateBox[{
-  "Part","partw",
-   "\"Part \\!\\(\\*RowBox[{\\\"38\\\"}]\\) of \\!\\(\\*RowBox[{\\\"List\\\", \
-\\\"\[LeftDoubleBracket]\\\", \\\"37\\\", \\\"\[RightDoubleBracket]\\\"}]\\) \
-does not exist.\"",2,24,7,19520138937229094798,"Local"},
-  "MessageTemplate"]], "Message", "MSG",
- CellChangeTimes->{3.717314103516122*^9, 3.7173141924697175`*^9, 
-  3.717314297383181*^9, 3.71731497257158*^9, 3.7173273288886456`*^9, 
-  3.718793352086217*^9, 3.718816160727927*^9, 3.718816623870305*^9, 
-  3.718817435409427*^9, 3.7188180715199428`*^9, 3.718819064969446*^9, 
-  3.71882650354847*^9}],
-
-Cell[BoxData[
- TemplateBox[{
-  "General","stop",
-   "\"Further output of \\!\\(\\*StyleBox[RowBox[{\\\"Part\\\", \\\"::\\\", \
-\\\"partw\\\"}], \\\"MessageName\\\"]\\) will be suppressed during this \
-calculation.\"",2,24,8,19520138937229094798,"Local"},
-  "MessageTemplate"]], "Message", "MSG",
- CellChangeTimes->{3.717314103516122*^9, 3.7173141924697175`*^9, 
-  3.717314297383181*^9, 3.71731497257158*^9, 3.7173273288886456`*^9, 
-  3.718793352086217*^9, 3.718816160727927*^9, 3.718816623870305*^9, 
-  3.718817435409427*^9, 3.7188180715199428`*^9, 3.718819064969446*^9, 
-  3.718826503566065*^9}],
 
 Cell[BoxData[
  Graphics3DBox[
@@ -524,7 +429,9 @@ qH+5v6h/iPqHqP8kX4KH0Ifwk54bnaeof84PRD49Lvo/RP+PfpL+D9H/ZV2I
   3.7187933625376844`*^9, 3.7188161726876926`*^9, 3.718816634546794*^9, 
   3.7188174471252985`*^9, 3.7188180892676344`*^9, 3.718819077474839*^9, 
   3.718826504624841*^9}]
-}, Open  ]],
+}, Open]],
+
+Cell["Coordinates as separate lists", "Section"],
 
 Cell[BoxData[{
  RowBox[{
@@ -596,17 +503,17 @@ Cell[BoxData[{
    3.718817255112114*^9}, {3.7188265140031075`*^9, 3.718826544382223*^9}}],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"Dimensions", "[", "Xc", "]"}]], "Input"],
 
 Cell[BoxData[
  RowBox[{"{", "114", "}"}]], "Output",
  CellChangeTimes->{3.7188181002610335`*^9, 3.7188265488023844`*^9}]
-}, Open  ]],
+}, Open]],
+
+Cell["The output of the next cell was saved in an earlier run with a smaller angular step.", "Text"],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{"Xc", "[", 
@@ -618,7 +525,11 @@ Cell[BoxData[
  RowBox[{"Sin", "[", 
   FractionBox["\[Pi]", "24"], "]"}]], "Output",
  CellChangeTimes->{{3.7188182683582206`*^9, 3.718818281869955*^9}}]
-}, Open  ]],
+}, Open]],
+
+Cell["Surface fit", "Section"],
+
+Cell["The same least-squares fit as in notebook 5. The free coefficient is called \:03c9.", "Text"],
 
 Cell[BoxData[
  RowBox[{
@@ -724,21 +635,20 @@ Cell[BoxData[{
   3.7188267699369287`*^9}}],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"S", " ", "=", 
   RowBox[{"Solve", "[", 
    RowBox[{
     RowBox[{"{", 
      RowBox[{
-      RowBox[{"P\[Alpha]", " ", "\[Equal]", "0"}], " ", "&&", 
-      RowBox[{"P\[Beta]", "\[Equal]", "0"}], " ", "&&", 
-      RowBox[{"P\[Gamma]", "\[Equal]", "0"}], " ", "&&", 
-      RowBox[{"P\[Delta]", "\[Equal]", "0"}], " ", "&&", 
-      RowBox[{"P\[Epsilon]", "\[Equal]", "0"}], " ", "&&", 
-      RowBox[{"P\[Zeta]", "\[Equal]", "0"}], " ", "&&", 
-      RowBox[{"P\[Eta]", "\[Equal]", "0"}], " ", "&&", 
-      RowBox[{"P\[Kappa]", "\[Equal]", "0"}], " ", "&&", 
+      RowBox[{"P\[Alpha]", " ", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
+      RowBox[{"P\[Beta]", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
+      RowBox[{"P\[Gamma]", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
+      RowBox[{"P\[Delta]", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
+      RowBox[{"P\[Epsilon]", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
+      RowBox[{"P\[Zeta]", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
+      RowBox[{"P\[Eta]", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
+      RowBox[{"P\[Kappa]", "\[Equal]", "0"}], " ", "&&", "\[IndentingNewLine]", 
       RowBox[{"P\[Lambda]", " ", "\[Equal]", "0"}]}], " ", "}"}], ",", 
     RowBox[{"{", 
      RowBox[{
@@ -1172,10 +1082,13 @@ Cell[BoxData[
   Out[71]]], "Output",
  CellChangeTimes->{3.7188194285103865`*^9, 3.7188266978092127`*^9, 
   3.7188269076454906`*^9}]
-}, Open  ]],
+}, Open]],
+
+Cell["The saved results below come from runs with different values of \:03c9: -1 for N[S], -2 for Ellips and 10 for the tensor. \:03c9 scales all coefficients together, so it does not change the shape.", "Text"],
+
+Cell["The code of the next cell was erased in the original. Only its output is left.", "Text"],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[""], "Input",
  CellChangeTimes->{{3.718826935364173*^9, 3.718826936150601*^9}, {
    3.7188290132689104`*^9, 3.7188290139476457`*^9}, 3.718829084621985*^9}],
@@ -1183,10 +1096,9 @@ Cell[BoxData[""], "Input",
 Cell[BoxData[
  RowBox[{"-", "1"}]], "Output",
  CellChangeTimes->{3.7188269374015656`*^9, 3.718829014766465*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"N", "[", "S", "]"}]], "Input",
  CellChangeTimes->{{3.7188269395974054`*^9, 3.718826969095458*^9}}],
@@ -1209,7 +1121,9 @@ Cell[BoxData[
      RowBox[{"-", "0.0007123228320207176`"}]}]}], "}"}], "}"}]], "Output",
  CellChangeTimes->{{3.718826940356219*^9, 3.71882697046146*^9}, 
    3.7188289027341137`*^9, 3.718829018120142*^9}]
-}, Open  ]],
+}, Open]],
+
+Cell["Fitted surface", "Section"],
 
 Cell[BoxData[
  RowBox[{"Clear", "[", 
@@ -1219,7 +1133,6 @@ Cell[BoxData[
    3.7188289841980786`*^9, 3.718828999704014*^9}}],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{"Ellips", "[", 
@@ -1263,7 +1176,7 @@ Cell[BoxData[
    SuperscriptBox["z", "2"]}]}]], "Output",
  CellChangeTimes->{{3.7188288697543964`*^9, 3.718828886403518*^9}, {
    3.7188289745100985`*^9, 3.718829003066101*^9}, 3.718829107768758*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[BoxData[{
  RowBox[{
@@ -1275,7 +1188,6 @@ Cell[BoxData[{
   3.7188292462709513`*^9}}],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"ContourPlot3D", "[", 
   RowBox[{
@@ -5906,10 +5818,11 @@ Kw4Vc7l+9mf1xBwDtfTE3YYmayA0JulHuVov+HLcfh1t7UeZ3lbhSG7etqwz
  CellChangeTimes->{{3.718829008637686*^9, 3.7188290220422125`*^9}, {
   3.7188290596985044`*^9, 3.7188291119255533`*^9}, {3.7188291460268736`*^9, 
   3.718829247852057*^9}}]
-}, Open  ]],
+}, Open]],
+
+Cell["Tensor and eigenvalues", "Section"],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"T", "=", 
   RowBox[{
@@ -5945,10 +5858,9 @@ Cell[BoxData[
       RowBox[{"-", "0.15879628957352565`"}]}], "}"}]}], "}"}], 
   "}"}]], "Output",
  CellChangeTimes->{{3.718829372063204*^9, 3.7188293824366875`*^9}}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"Eigenvalues", "[", "T", "]"}]], "Input",
  CellChangeTimes->{{3.7188293859141955`*^9, 3.718829390489876*^9}}],
@@ -5960,7 +5872,7 @@ Cell[BoxData[
    RowBox[{"-", "0.11226217737815805`"}], ",", 
    RowBox[{"-", "0.11174607805404661`"}]}], "}"}]], "Output",
  CellChangeTimes->{3.718829391069285*^9}]
-}, Open  ]]
+}, Open]]
 },
 WindowSize->{1342, 685},
 WindowMargins->{{0, Automatic}, {Automatic, 0}},
@@ -5968,71 +5880,3 @@ FrontEndVersion->"11.0 for Microsoft Windows (64-bit) (July 28, 2016)",
 StyleDefinitions->"Default.nb"
 ]
 (* End of Notebook Content *)
-
-(* Internal cache information *)
-(*CellTagsOutline
-CellTagsIndex->{}
-*)
-(*CellTagsIndex
-CellTagsIndex->{}
-*)
-(*NotebookFileOutline
-Notebook[{
-Cell[558, 20, 319, 8, 47, "Input"],
-Cell[CellGroupData[{
-Cell[902, 32, 12132, 351, 1406, "Input"],
-Cell[13037, 385, 600, 11, 21, "Message"],
-Cell[13640, 398, 604, 11, 21, "Message"],
-Cell[14247, 411, 598, 11, 21, "Message"],
-Cell[14848, 424, 606, 11, 21, "Message"],
-Cell[15457, 437, 598, 11, 21, "Message"],
-Cell[16058, 450, 598, 11, 21, "Message"],
-Cell[16659, 463, 603, 11, 21, "Message"],
-Cell[17265, 476, 596, 11, 21, "Message"],
-Cell[17864, 489, 1655, 36, 324, "Output"]
-}, Open  ]],
-Cell[19534, 528, 2403, 67, 178, "Input"],
-Cell[CellGroupData[{
-Cell[21962, 599, 64, 1, 47, "Input"],
-Cell[22029, 602, 120, 2, 30, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[22186, 609, 201, 5, 30, "Input"],
-Cell[22390, 616, 151, 3, 44, "Output"]
-}, Open  ]],
-Cell[22556, 622, 2004, 52, 47, "Input"],
-Cell[24563, 676, 1548, 47, 343, "Input"],
-Cell[CellGroupData[{
-Cell[26136, 727, 1122, 23, 47, "Input"],
-Cell[27261, 752, 18362, 421, 223, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[45660, 1178, 168, 2, 30, "Input"],
-Cell[45831, 1182, 111, 2, 30, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[45979, 1189, 122, 2, 47, "Input"],
-Cell[46104, 1193, 871, 17, 30, "Output"]
-}, Open  ]],
-Cell[46990, 1213, 283, 5, 47, "Input"],
-Cell[CellGroupData[{
-Cell[47298, 1222, 996, 24, 47, "Input"],
-Cell[48297, 1248, 787, 16, 30, "Output"]
-}, Open  ]],
-Cell[49099, 1267, 322, 7, 50, "Input"],
-Cell[CellGroupData[{
-Cell[49446, 1278, 630, 17, 47, "Input"],
-Cell[50079, 1297, 278268, 4610, 464, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[328384, 5912, 541, 15, 79, "Input"],
-Cell[328928, 5929, 661, 17, 30, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[329626, 5951, 132, 2, 47, "Input"],
-Cell[329761, 5955, 239, 6, 30, "Output"]
-}, Open  ]]
-}
-]
-*)
-

@@ -5,19 +5,15 @@
 
 (* CreatedBy='Mathematica 11.0' *)
 
-(*CacheID: 234*)
-(* Internal cache information:
-NotebookFileLineBreakTest
-NotebookFileLineBreakTest
-NotebookDataPosition[       158,          7]
-NotebookDataLength[    195386,       4038]
-NotebookOptionsPosition[    191964,       3927]
-NotebookOutlinePosition[    192307,       3942]
-CellTagsIndexPosition[    192264,       3939]
-WindowFrame->Normal*)
-
 (* Beginning of Notebook Content *)
 Notebook[{
+
+Cell["Point cloud experiments", "Title"],
+
+Cell["Draft", "Subtitle"],
+
+Cell["First attempts to turn angles and counts into 3D points. Notebook 3 does the same in a cleaner form. Several cells are unfinished.", "Text"],
+
 Cell[BoxData[{
  RowBox[{
   RowBox[{"Bin", "=", 
@@ -177,7 +173,6 @@ Cell[BoxData[{
    3.7172311697976265`*^9, 3.717231252971799*^9}}],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"Dimensions", "[", "Bin", "]"}]], "Input",
  CellChangeTimes->{{3.7171567103616543`*^9, 3.7171567144839067`*^9}}],
@@ -187,16 +182,16 @@ Cell[BoxData[
   RowBox[{"10", ",", "10", ",", "12"}], "}"}]], "Output",
  CellChangeTimes->{3.7171567150694137`*^9, 3.717156793285386*^9, 
   3.7171568680430527`*^9, 3.717157819599293*^9, 3.7171579829827127`*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[BoxData[
  RowBox[{"(*", 
   RowBox[{
-  "\:0418", " ", "\:0442\:0443\:0442", " ", "\:0443", " ", 
-   "\:043c\:0435\:043d\:044f", " ", 
-   "\:0432\:043d\:0435\:0437\:0430\:043f\:043d\:043e", " ", 
-   "\:043a\:0443\:0431", " ", 
-   "\:043f\:043e\:043b\:0443\:0447\:0430\:0435\:0442\:0441\:044f"}]}]], \
+  "And", " ", "here", " ", "I", " ", 
+   "suddenly", " ", 
+   "get", " ", 
+   "a", " ", 
+   "cube"}]}]], \
 "Input",
  CellChangeTimes->{{3.7171582102673063`*^9, 3.717158235280215*^9}, {
   3.717158420644729*^9, 3.7171584220451956`*^9}}],
@@ -217,7 +212,6 @@ Cell[BoxData[
  CellChangeTimes->{{3.7171582607289143`*^9, 3.7171582803384776`*^9}}],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[{
  RowBox[{
   RowBox[{"Di", "=", 
@@ -240,10 +234,9 @@ Cell[BoxData[{
 Cell[BoxData["2"], "Output",
  CellChangeTimes->{
   3.7171590435693235`*^9, {3.7171590883550043`*^9, 3.717159122037927*^9}}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"Image", "[", 
   RowBox[{"Bin1", "[", 
@@ -264,7 +257,7 @@ Cell[BoxData[
   ImageSizeRaw->{10, 10},
   PlotRange->{{0, 10}, {0, 10}}]], "Output",
  CellChangeTimes->{{3.7171593387242975`*^9, 3.717159374471354*^9}}]
-}, Open  ]],
+}, Open]],
 
 Cell[BoxData[
  RowBox[{
@@ -275,7 +268,6 @@ Cell[BoxData[
  CellChangeTimes->{{3.7172209502772217`*^9, 3.7172209642524796`*^9}}],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[{
  RowBox[{
   RowBox[{"Table", "[", 
@@ -834,10 +826,9 @@ Cell[BoxData[
  CellChangeTimes->{
   3.717221576370762*^9, {3.7172217500317698`*^9, 3.7172217657571807`*^9}, 
    3.717222502843092*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[{
  RowBox[{
   RowBox[{"data2", "=", 
@@ -2508,10 +2499,9 @@ YLQMh2bQtkxLnBzpW7EcK6PYjqSqoUZqoJORX84o4I8zJ+kAHVseXVK1wxVB
 5xl7le6BlxX1rvzRcFJTJN5MR6432c+DuWRzZArZQduWThsuz/uEgj5SqlxK
 59ump/5x/Pvkbv8fBtLl1A==\
 \>"]]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"n", "=", 
   RowBox[{"2", "*", 
@@ -2520,7 +2510,7 @@ Cell[BoxData[
 
 Cell[BoxData["24"], "Output",
  CellChangeTimes->{{3.717224042739423*^9, 3.7172240477677174`*^9}}]
-}, Open  ]],
+}, Open]],
 
 Cell[BoxData[{
  RowBox[{
@@ -2615,7 +2605,6 @@ Cell[BoxData[
   3.7172275938781877`*^9, 3.7172276065556045`*^9}}],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"FromSphericalCoordinates", "[", 
   RowBox[{"SphericData", "[", 
@@ -2637,10 +2626,9 @@ Cell[BoxData[
    RowBox[{"1", ",", "0", ",", "0"}], "}"}], "]"}]], "Output",
  CellChangeTimes->{{3.7172279385467825`*^9, 3.717227962015616*^9}, {
   3.717227996438321*^9, 3.717228010600173*^9}}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"FromSphericalCoordinates", "[", 
   RowBox[{"SphericData", "[", 
@@ -2668,7 +2656,7 @@ Cell[BoxData[
  CellChangeTimes->{{3.7172275713847537`*^9, 3.717227579062175*^9}, 
    3.7172276203220634`*^9, {3.717227654320823*^9, 3.7172276674301305`*^9}, {
    3.717227801914328*^9, 3.717227819403566*^9}}]
-}, Open  ]],
+}, Open]],
 
 Cell[BoxData[""], "Input",
  CellChangeTimes->{{3.717227374453116*^9, 3.717227375891935*^9}}],
@@ -2729,7 +2717,6 @@ Cell[BoxData[
   3.717226691075813*^9, 3.7172266989289827`*^9}}],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[""], "Input",
  CellChangeTimes->{{3.717228140005196*^9, 3.717228144074076*^9}}],
 
@@ -2747,10 +2734,9 @@ Cell[BoxData[
   RowBox[{"{", 
    RowBox[{"2", ",", "0", ",", "0"}], "}"}], "]"}]], "Output",
  CellChangeTimes->{3.7172266996865435`*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"ListPointPlot3D", "[", "data", "]"}]], "Input",
  CellChangeTimes->{{3.7172256872590184`*^9, 3.717225688772386*^9}}],
@@ -2816,10 +2802,9 @@ Vfib+y/JP/U8dqd9xM7Mr/V8eDXzZ+q/RL+5/3py/iz+jXjmfv8GUHMifg==
   ViewVertical->{-0.23269698750420692`, 0.03182783369076697, 
    2.4300708593179694`}]], "Output",
  CellChangeTimes->{3.717225689306673*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"sin\[Phi]", "=", 
   RowBox[{"Table", "[", 
@@ -2909,13 +2894,12 @@ Cell[BoxData[
      RowBox[{"2", " ", 
       SqrtBox["2"]}]]}], ",", "0"}], "}"}]], "Output",
  CellChangeTimes->{3.7172232521226735`*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[BoxData[""], "Input",
  CellChangeTimes->{3.717151982313115*^9}],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"\[IndentingNewLine]", "\[IndentingNewLine]", "\[IndentingNewLine]", 
   "\[IndentingNewLine]", "\[IndentingNewLine]", "\[IndentingNewLine]", 
@@ -3012,10 +2996,9 @@ Cell[BoxData[
      RowBox[{"2", " ", 
       SqrtBox["2"]}]]}], ",", "0"}], "}"}]], "Output",
  CellChangeTimes->{3.7172231700702677`*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"Dimensions", "[", "Bin", "]"}]], "Input",
  CellChangeTimes->{{3.717150173902197*^9, 3.717150182801916*^9}}],
@@ -3025,7 +3008,7 @@ Cell[BoxData[
   RowBox[{"10", ",", "10", ",", "12"}], "}"}]], "Output",
  CellChangeTimes->{{3.717150297143442*^9, 3.7171503416175365`*^9}, 
    3.7171505688386736`*^9, 3.717150612329261*^9, 3.7171564912433853`*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[BoxData[
  RowBox[{
@@ -3040,7 +3023,6 @@ Cell[BoxData[
   3.716797473784148*^9}}],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[{
  RowBox[{
   RowBox[{"Angle", "=", 
@@ -3059,10 +3041,9 @@ Cell[BoxData["4"], "Output",
  CellChangeTimes->{
   3.7167982109825907`*^9, {3.716798328498498*^9, 3.7167983330471325`*^9}, 
    3.717150297159068*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"If", "[", 
   RowBox[{
@@ -3081,10 +3062,9 @@ Cell[BoxData[
 Cell[BoxData["1"], "Output",
  CellChangeTimes->{3.7167984286945925`*^9, 3.7167984755323615`*^9, 
   3.7171502971804085`*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[{
  RowBox[{
   RowBox[{"L", "=", " ", 
@@ -3785,7 +3765,7 @@ Cell[BoxData[
    3.7168001025931177`*^9, 3.716800163055255*^9, {3.716800244432995*^9, 
    3.716800288754492*^9}, {3.716800323358225*^9, 3.7168003309435477`*^9}, 
    3.7168007203103004`*^9, 3.717150297274969*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[BoxData[""], "Input",
  CellChangeTimes->{{3.7168008073659286`*^9, 3.716800810031898*^9}}],
@@ -3794,7 +3774,6 @@ Cell[BoxData[""], "Input",
  CellChangeTimes->{{3.716799570019046*^9, 3.7167995882919583`*^9}}],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"For", "[", 
   RowBox[{
@@ -3813,10 +3792,9 @@ Cell[BoxData[
    19509153759421051635,"Local"},
   "MessageTemplate"]], "Message", "MSG",
  CellChangeTimes->{3.717150297311899*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[{
  RowBox[{
   RowBox[{"Bin", "[", 
@@ -3873,7 +3851,7 @@ Cell[BoxData[
  CellChangeTimes->{
   3.7167983673166656`*^9, {3.7167986487072597`*^9, 3.7167986557111745`*^9}, 
    3.7171502973275433`*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[BoxData[{
  RowBox[{"While", "[", 
@@ -3931,116 +3909,3 @@ FrontEndVersion->"11.0 for Microsoft Windows (64-bit) (July 28, 2016)",
 StyleDefinitions->"Default.nb"
 ]
 (* End of Notebook Content *)
-
-(* Internal cache information *)
-(*CellTagsOutline
-CellTagsIndex->{}
-*)
-(*CellTagsIndex
-CellTagsIndex->{}
-*)
-(*NotebookFileOutline
-Notebook[{
-Cell[558, 20, 5002, 156, 585, "Input"],
-Cell[CellGroupData[{
-Cell[5585, 180, 135, 2, 47, "Input"],
-Cell[5723, 184, 225, 4, 30, "Output"]
-}, Open  ]],
-Cell[5963, 191, 431, 10, 30, "Input"],
-Cell[6397, 203, 280, 8, 47, "Input"],
-Cell[6680, 213, 151, 3, 47, "Input"],
-Cell[CellGroupData[{
-Cell[6856, 220, 592, 17, 121, "Input"],
-Cell[7451, 239, 123, 2, 30, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[7611, 246, 181, 4, 47, "Input"],
-Cell[7795, 252, 543, 13, 151, "Output"]
-}, Open  ]],
-Cell[8353, 268, 234, 6, 47, "Input"],
-Cell[CellGroupData[{
-Cell[8612, 278, 785, 22, 84, "Input"],
-Cell[9400, 302, 21891, 533, 285, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[31328, 840, 1705, 37, 121, "Input"],
-Cell[33036, 879, 98873, 1630, 489, 76126, 1256, "CachedBoxData", "BoxData", \
-"Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[131946, 2514, 167, 4, 47, "Input"],
-Cell[132116, 2520, 97, 1, 30, "Output"]
-}, Open  ]],
-Cell[132228, 2524, 868, 26, 121, "Input"],
-Cell[133099, 2552, 740, 23, 121, "Input"],
-Cell[133842, 2577, 620, 18, 47, "Input"],
-Cell[134465, 2597, 612, 17, 47, "Input"],
-Cell[CellGroupData[{
-Cell[135102, 2618, 205, 4, 47, "Input"],
-Cell[135310, 2624, 373, 7, 21, "Message"],
-Cell[135686, 2633, 252, 5, 30, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[135975, 2643, 360, 6, 47, "Input"],
-Cell[136338, 2651, 454, 8, 38, "Message"],
-Cell[136795, 2661, 384, 8, 44, "Output"]
-}, Open  ]],
-Cell[137194, 2672, 92, 1, 30, "Input"],
-Cell[137289, 2675, 775, 20, 47, "Input"],
-Cell[138067, 2697, 183, 4, 47, "Input"],
-Cell[138253, 2703, 650, 18, 47, "Input"],
-Cell[138906, 2723, 251, 5, 47, "Input"],
-Cell[CellGroupData[{
-Cell[139182, 2732, 92, 1, 30, "Input"],
-Cell[139277, 2735, 373, 7, 21, "Message"],
-Cell[139653, 2744, 179, 4, 30, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[139869, 2753, 139, 2, 47, "Input"],
-Cell[140011, 2757, 3121, 60, 300, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[143169, 2822, 314, 8, 47, "Input"],
-Cell[143486, 2832, 1864, 78, 57, "Output"]
-}, Open  ]],
-Cell[145365, 2913, 68, 1, 30, "Input"],
-Cell[CellGroupData[{
-Cell[145458, 2918, 1046, 15, 658, "Input"],
-Cell[146507, 2935, 1864, 78, 57, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[148408, 3018, 131, 2, 47, "Input"],
-Cell[148542, 3022, 228, 4, 30, "Output"]
-}, Open  ]],
-Cell[148785, 3029, 391, 10, 47, "Input"],
-Cell[CellGroupData[{
-Cell[149201, 3043, 538, 12, 84, "Input"],
-Cell[149742, 3057, 149, 3, 30, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[149928, 3065, 445, 13, 47, "Input"],
-Cell[150376, 3080, 123, 2, 30, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[150536, 3087, 1283, 30, 66, "Input"],
-Cell[151822, 3119, 6734, 89, 73, "Message"],
-Cell[158559, 3210, 6817, 90, 73, "Message"],
-Cell[165379, 3302, 22312, 484, 430, "Output"]
-}, Open  ]],
-Cell[187706, 3789, 94, 1, 30, "Input"],
-Cell[187803, 3792, 94, 1, 30, "Input"],
-Cell[CellGroupData[{
-Cell[187922, 3797, 268, 7, 47, "Input"],
-Cell[188193, 3806, 362, 8, 21, "Message"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[188592, 3819, 980, 28, 145, "Input"],
-Cell[189575, 3849, 305, 7, 30, "Output"],
-Cell[189883, 3858, 305, 7, 30, "Output"],
-Cell[190191, 3867, 305, 7, 30, "Output"]
-}, Open  ]],
-Cell[190511, 3877, 1449, 48, 121, "Input"]
-}
-]
-*)
-

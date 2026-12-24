@@ -5,19 +5,24 @@
 
 (* CreatedBy='Mathematica 11.0' *)
 
-(*CacheID: 234*)
-(* Internal cache information:
-NotebookFileLineBreakTest
-NotebookFileLineBreakTest
-NotebookDataPosition[       158,          7]
-NotebookDataLength[  55952885,     917884]
-NotebookOptionsPosition[  55951382,     917833]
-NotebookOutlinePosition[  55951725,     917848]
-CellTagsIndexPosition[  55951682,     917845]
-WindowFrame->Normal*)
-
 (* Beginning of Notebook Content *)
 Notebook[{
+
+Cell["Bone scan", "Title"],
+
+Cell["Viewing a 3D scan of a bone sample", "Subtitle"],
+
+Cell["Loads a 16-bit scan of 100 x 100 x 128 voxels and shows it as a volume, as slices and in an interactive viewer. The raw file is not in the repository, but the full volume is saved in the first output. The Python scripts read it from there.", "Text"],
+
+Cell["Before a re-run", "Section"],
+
+Cell["Change the path in Import. It points to a local file.", "Item"],
+
+Cell["Set K to the loaded volume, for example K = G2. The notebook does not define it.", "Item"],
+
+Cell["Remove the outer square brackets in the line that defines SliceArr1. They are not valid syntax.", "Item"],
+
+Cell["Load the scan", "Section"],
 
 Cell[CellGroupData[{
 Cell[BoxData[{
@@ -56308,10 +56313,13 @@ ynol
  CellChangeTimes->{
   3.7211349228141994`*^9, 3.721134970988906*^9, {3.721135752309663*^9, 
    3.721135777319947*^9}, 3.721135869896837*^9}]
-}, Open  ]],
+}, Open]],
+
+Cell["Resize to a cube", "Section"],
+
+Cell["This squeezes the longest axis from 128 to 100 voxels and changes the proportions of the sample. The tensor in the README is computed from the original volume, not from this one.", "Text"],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"K", "=", 
   RowBox[{"ImageResize", "[", 
@@ -226217,7 +226225,9 @@ qPgfOXk+zw==
   ViewVertical->{-0.26007369392276525`, 
    0.9118096345966331, -0.31774968762553063`}]], "Output",
  CellChangeTimes->{{3.7211358571923265`*^9, 3.721135880676413*^9}}]
-}, Open  ]],
+}, Open]],
+
+Cell["Slices", "Section"],
 
 Cell[BoxData[
  RowBox[{
@@ -226238,7 +226248,6 @@ Cell[BoxData[
  EmphasizeSyntaxErrors->True],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"SliceArr2", " ", "=", " ", 
   RowBox[{"Image3DSlices", "[", 
@@ -231375,10 +231384,9 @@ gjS3aDN4lYn+9PC304sskeSrOLXEgIKsub/+xSfYqPmz99SO0lz8D3dT07M=
     ImageSizeRaw->{100, 100},
     PlotRange->{{0, 100}, {0, 100}}]}], "}"}]], "Output",
  CellChangeTimes->{3.721135260308206*^9, 3.7211358872262983`*^9}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"SliceArr3", " ", "=", " ", 
   RowBox[{"Image3DSlices", "[", 
@@ -236525,10 +236533,13 @@ Dhdr8bw8hMrspaqKRpn4H2VyMdM=
     ImageSizeRaw->{100, 100},
     PlotRange->{{0, 100}, {0, 100}}]}], "}"}]], "Output",
  CellChangeTimes->{3.721135290593879*^9, 3.7211358885302634`*^9}]
-}, Open  ]],
+}, Open]],
+
+Cell["Interactive slice viewer", "Section"],
+
+Cell["Three linked slices. The red lines show where the other two planes cross.", "Text"],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"With", "[", 
   RowBox[{
@@ -236550,7 +236561,7 @@ Cell[BoxData[
              RowBox[{"Image3DSlices", "[", 
               RowBox[{"i", ",", 
                RowBox[{"{", "s", "}"}], ",", "1"}], "]"}], "[", 
-             RowBox[{"[", "1", "]"}], "]"}], ",", 
+             RowBox[{"[", "1", "]"}], "]"}], ",", "\[IndentingNewLine]", 
             RowBox[{"Graphics", "[", 
              RowBox[{"{", 
               RowBox[{"Red", ",", 
@@ -236577,7 +236588,7 @@ Cell[BoxData[
              RowBox[{"Image3DSlices", "[", 
               RowBox[{"i", ",", 
                RowBox[{"{", "r", "}"}], ",", "2"}], "]"}], "[", 
-             RowBox[{"[", "1", "]"}], "]"}], ",", 
+             RowBox[{"[", "1", "]"}], "]"}], ",", "\[IndentingNewLine]", 
             RowBox[{"Graphics", "[", 
              RowBox[{"{", 
               RowBox[{"Red", ",", 
@@ -236604,7 +236615,7 @@ Cell[BoxData[
              RowBox[{"Image3DSlices", "[", 
               RowBox[{"i", ",", 
                RowBox[{"{", "c", "}"}], ",", "3"}], "]"}], "[", 
-             RowBox[{"[", "1", "]"}], "]"}], ",", 
+             RowBox[{"[", "1", "]"}], "]"}], ",", "\[IndentingNewLine]", 
             RowBox[{"Graphics", "[", 
              RowBox[{"{", 
               RowBox[{"Red", ",", 
@@ -236627,9 +236638,9 @@ Cell[BoxData[
                 "]"}]}], "}"}], "]"}]}], "]"}]}], "}"}]}], "}"}], "]"}], ",", 
      "\[IndentingNewLine]", 
      RowBox[{"{", 
-      RowBox[{"s", ",", "1", ",", "size", ",", "1"}], "}"}], ",", 
+      RowBox[{"s", ",", "1", ",", "size", ",", "1"}], "}"}], ",", "\[IndentingNewLine]", 
      RowBox[{"{", 
-      RowBox[{"r", ",", "1", ",", "size", ",", "1"}], "}"}], ",", 
+      RowBox[{"r", ",", "1", ",", "size", ",", "1"}], "}"}], ",", "\[IndentingNewLine]", 
      RowBox[{"{", 
       RowBox[{"c", ",", "1", ",", "size", ",", "1"}], "}"}]}], "]"}]}], 
   "]"}]], "Input",
@@ -746347,9 +746358,11 @@ qPgfOXk+zw==
  CellChangeTimes->{
   3.72113550432443*^9, 3.7211355911150093`*^9, {3.721135901611004*^9, 
    3.7211359159802017`*^9}}]
-}, Open  ]],
+}, Open]],
 
-Cell[CellGroupData[{
+Cell["Experiments", "Section"],
+
+Cell["Unfinished. NIntegrate stops with an error, because it needs an integration range as a second argument. The other two cells compute the displacement between neighbouring slices and have no saved results.", "Text"],
 
 Cell[BoxData[
  RowBox[{
@@ -746357,16 +746370,6 @@ Cell[BoxData[
    RowBox[{"ImageMesh", "[", "K", "]"}], "]"}], ";"}]], "Input",
  CellChangeTimes->{{3.721137236745801*^9, 3.7211372848686857`*^9}, {
   3.721137787062953*^9, 3.7211378066797595`*^9}}],
-
-Cell[BoxData[
- TemplateBox[{
-  "NIntegrate","argmu",
-   "\"\\!\\(\\*RowBox[{\\\"NIntegrate\\\"}]\\) called with 1 argument; \\!\\(\
-\\*RowBox[{\\\"2\\\"}]\\) or more arguments are expected.\"",2,63,37,
-   19535267332323483397,"Local"},
-  "MessageTemplate"]], "Message", "MSG",
- CellChangeTimes->{3.721137807183767*^9}]
-}, Open  ]],
 
 Cell[BoxData[
  RowBox[{
@@ -746378,8 +746381,9 @@ Cell[BoxData[
  RowBox[{"Image", "/@", 
   RowBox[{"Rescale", "/@", "flows"}]}]], "Input"],
 
-Cell[CellGroupData[{
+Cell["Animation through the slices", "Section"],
 
+Cell[CellGroupData[{
 Cell[BoxData[
  RowBox[{"ListAnimate", "[", 
   RowBox[{"SliceArr1", ",", 
@@ -917490,10 +917494,13 @@ $CellContext`i3$60468$$}, "X1",
    StripOnInput->False],
   Manipulate`InterpretManipulate[1]]], "Output",
  CellChangeTimes->{3.7211381121261506`*^9}]
-}, Open  ]],
+}, Open]],
+
+Cell["Measurements on the first slice", "Section"],
+
+Cell["Areas of the connected regions in pixels, then the grey levels.", "Text"],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"ComponentMeasurements", "[", 
   RowBox[{
@@ -917559,10 +917566,9 @@ Cell[BoxData[
    RowBox[{"52", "\[Rule]", "38.75`"}], ",", 
    RowBox[{"53", "\[Rule]", "14.375`"}]}], "}"}]], "Output",
  CellChangeTimes->{{3.7211406743991127`*^9, 3.721140682495237*^9}}]
-}, Open  ]],
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"ImageData", "[", 
   RowBox[{"SliceArr1", "[", 
@@ -917829,7 +917835,7 @@ Cell[BoxData[
    DefaultBaseStyle->"Deploy"],
   Out[78]]], "Output",
  CellChangeTimes->{3.7211425535185127`*^9}]
-}, Open  ]]
+}, Open]]
 },
 WindowSize->{1366, 685},
 WindowMargins->{{-8, Automatic}, {Automatic, -8}},
@@ -917837,56 +917843,3 @@ FrontEndVersion->"11.0 for Microsoft Windows (64-bit) (July 28, 2016)",
 StyleDefinitions->"Default.nb"
 ]
 (* End of Notebook Content *)
-
-(* Internal cache information *)
-(*CellTagsOutline
-CellTagsIndex->{}
-*)
-(*CellTagsIndex
-CellTagsIndex->{}
-*)
-(*NotebookFileOutline
-Notebook[{
-Cell[CellGroupData[{
-Cell[580, 22, 1466, 32, 180, "Input"],
-Cell[2049, 56, 3430965, 56253, 287, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[3433051, 56314, 244, 6, 47, "Input"],
-Cell[3433298, 56322, 10363245, 169896, 360, "Output"]
-}, Open  ]],
-Cell[13796558, 226221, 740, 16, 47, "Input"],
-Cell[CellGroupData[{
-Cell[13797323, 226241, 370, 8, 47, "Input"],
-Cell[13797696, 226251, 311807, 5125, 117, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[14109540, 231381, 370, 8, 47, "Input"],
-Cell[14109913, 231391, 312489, 5135, 117, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[14422439, 236531, 4260, 106, 179, "Input"],
-Cell[14426702, 236639, 31090948, 509709, 316, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[45517687, 746353, 237, 5, 47, "Input"],
-Cell[45517927, 746360, 318, 7, 21, "Message"]
-}, Open  ]],
-Cell[45518260, 746370, 193, 4, 47, "Input"],
-Cell[45518456, 746376, 88, 2, 47, "Input"],
-Cell[CellGroupData[{
-Cell[45518569, 746382, 206, 4, 47, "Input"],
-Cell[45518778, 746388, 10418767, 171103, 194, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[55937582, 917496, 245, 6, 47, "Input"],
-Cell[55937830, 917504, 2525, 56, 88, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[55940392, 917565, 190, 4, 47, "Input"],
-Cell[55940585, 917571, 10781, 259, 115, "Output"]
-}, Open  ]]
-}
-]
-*)
-

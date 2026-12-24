@@ -1,4 +1,4 @@
-"""Draw the README figures from the bone scan stored inside Porosity/First.nb.
+"""Draw the README figures from the bone scan stored inside notebooks/bone_scan.nb.
 
 Usage: python scripts/make_figures.py [output folder, default: imgs]
 Needs numpy, scipy and matplotlib.
@@ -142,7 +142,7 @@ def figure_method(volume, level, path, step=15):
 if __name__ == "__main__":
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "imgs"
     out.mkdir(parents=True, exist_ok=True)
-    scan = load_volume(ROOT / "Porosity" / "First.nb")
+    scan = load_volume(ROOT / "notebooks" / "bone_scan.nb")
     threshold = otsu(scan)
     figure_scan(scan, threshold, out / "bone_scan.png")
     figure_method(scan, threshold, out / "ray_method.png")
