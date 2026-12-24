@@ -70,16 +70,24 @@ A ball looks the same from every side, so all three eigenvalues should be equal.
 | | Eigenvalues |
 |---|---|
 | Expected for an ideal ball | −0.156, −0.156, −0.156 |
-| Notebook | −0.159, −0.112, −0.112 |
-| Python re-run with the fix below | −0.151, −0.150, −0.144 |
+| Original code | −0.159, −0.112, −0.112 |
+| Corrected code | −0.149, −0.148, −0.141 |
 
-**Known issue.** The notebooks check only the upper bound of the voxel index. In Mathematica, negative indices count from the end of an array, so a ray that leaves the volume on the low side comes back in from the opposite side and counts some voxels twice. This makes the ball look stretched. The fix is to also require every index to be at least 1. The notebooks still contain the original code.
+**What was wrong.** The original code checked only the upper bound of the voxel index. In Mathematica, negative indices count from the end of an array, so a ray that left the volume on the low side came back in from the opposite side and counted some voxels twice. This made the ball look stretched. The notebooks now check both bounds. The corrected values were computed in Python; the same calculation reproduces the saved result of the original code.
 
 This test checks the geometry of the code. It does not show whether the method can detect direction in a porous material.
 
 ## Notebooks
 
-Start with the numbered notebooks. Each one explains what it does, what the variables mean and which problems it has. The code and the saved results are the original ones.
+Start with the numbered notebooks. Each one explains what it does and what the variables mean.
+
+Three errors in the original code are corrected, and each notebook lists its own corrections:
+
+- **Index bounds** (notebooks 2, 4 and 6): the code checked only the upper bound.
+- **Rounding** (notebooks 2 and 4): `Round` could not decide exact values equal to 1/2, so some lookups failed.
+- **z coordinate** (notebooks 3 and 4): it used the wrong angle.
+
+Results saved with the faulty code were removed. Evaluate a notebook to see its output.
 
 | Notebook | Contents |
 |---|---|
@@ -93,7 +101,7 @@ Start with the numbered notebooks. Each one explains what it does, what the vari
 
 ### Drafts
 
-[`notebooks/drafts`](notebooks/drafts) keeps earlier versions. Some of their cells are unfinished and do not run.
+[`notebooks/drafts`](notebooks/drafts) holds earlier versions with the original code, including the errors listed above. Some cells are unfinished and do not run.
 
 | File | Contents |
 |---|---|
@@ -128,5 +136,4 @@ python scripts/bone_tensor.py figure    # figure with the result
 
 - [ ] Find the voxel size and scan settings of the sample
 - [ ] Count boundary crossings instead of voxels in the notebooks
-- [ ] Fix the lower bound check in the notebooks
-- [ ] Fix the z coordinate in notebooks 3 and 4: it uses the wrong angle
+- [ ] Re-run the corrected notebooks in Mathematica and save the new results
