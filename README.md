@@ -31,6 +31,29 @@ The sample has a weak preferred direction. Its fabric tensor, scaled to a trace 
 
 The axes are the array axes of the stored volume. The tensor is measured in a ball inside the central cube of 100 × 100 × 100 voxels.
 
+## Structure of the sample
+
+How porous the sample looks depends on where bone is separated from pores. The scan has one broad brightness peak instead of two, so it does not say where bone ends. The table shows the automatic threshold (Otsu's method) and a shift of 200 grey levels to each side.
+
+| | Lower, −441 | Automatic, −241 | Higher, −41 |
+|---|---|---|---|
+| Porosity | 31% | **52%** | 72% |
+| Mean strut thickness, voxels | 8.1 | **6.4** | 5.2 |
+| Mean pore size, voxels | 6.4 | **8.0** | 10.1 |
+| Pore volume in one connected part | 94.1% | **99.8%** | 99.9% |
+| Conduction, best axis / worst axis | 1.07 | **1.11** | 1.20 |
+| The same in random volumes, maximum of 16 | 1.02 | **1.05** | 1.20 |
+
+![Brightness histogram with three thresholds, mean sizes and conduction ratio at different thresholds](imgs/bone_structure.png)
+
+- **Porosity.** It cannot be stated as one number without a scan calibration: a different threshold moves it between 31% and 72%.
+- **Connectivity.** The pores form one open network, and so does the bone: at least 99% of it is connected at every threshold.
+- **Direction.** If bone conducted heat and pores did not, the sample would conduct best along axis 3 at every threshold. This agrees with the fabric tensor, whose long axis is closest to axis 3 and short axis to axis 1. At the highest threshold the difference is about the same as in the most uneven random volume, so there it proves nothing.
+- **Parts of the sample.** Axis 3 is the best one in six of eight parts, and axis 2 in the other two. The direction is weak and not the same everywhere.
+- **Accuracy.** On plates and rods 4 to 10 voxels thick, the measured thickness is within 0.5 voxels of the true one; balls come out about 1 voxel too small. On a grid twice as fine, conduction in the middle of the sample is 6–7% higher, but the ratio between axes stays the same.
+
+Thickness is the diameter of the largest ball that fits inside a strut or a pore at each point. As with the tensor, the voxel is assumed to be a cube.
+
 ## The notebook method
 
 Porous bone is not the same in every direction: its struts tend to line up with the load. A single porosity number cannot show that, but a tensor can.
@@ -128,12 +151,15 @@ pip install numpy scipy matplotlib
 python scripts/make_figures.py          # pictures of the scan and the ray method
 python scripts/bone_tensor.py bone      # fabric tensor
 python scripts/bone_tensor.py figure    # figure with the result
+python scripts/bone_structure.py bone   # porosity, sizes and conduction
+python scripts/bone_structure.py figure # figure with the structure, takes a few minutes
 ```
 
-`bone_tensor.py` also has the tasks `synthetic`, `stability`, `noise`, `centres` and `short_axis`, which reproduce the checks above.
+`bone_tensor.py` also has the tasks `synthetic`, `stability`, `noise`, `centres` and `short_axis`, which reproduce the checks of the tensor. The checks of the structure are the tasks `check`, `parts` and `noise` of `bone_structure.py`.
 
 ## Next steps
 
 - [ ] Find the voxel size and scan settings of the sample
+- [ ] Choose the threshold between bone and pores from a scan calibration
 - [ ] Count boundary crossings instead of voxels in the notebooks
 - [ ] Re-run the corrected notebooks in Mathematica and save the new results
